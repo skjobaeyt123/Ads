@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>  
+  <title>AdBikash</title>  
+  <style>  
+    body { font-family: Arial, sans-serif; background: #f4f7fe; margin: 0; padding: 0; }  
+    header { background: #1a237e; color: #fff; padding: 15px; text-align: center; font-size: 20px; font-weight: bold; }  
+    .container { padding: 20px; }  
+    .card { background: #fff; border-radius: 12px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }  
+    .btn { display: inline-block; padding: 10px 15px; background: #1a73e8; color: white; border: none; border-radius: 8px; cursor: pointer; margin-top: 10px; width: 100%; }  
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; border-top: 1px solid #ccc; padding: 10px 0; }  
+    nav button { background: none; border: none; font-size: 14px; color: #1a237e; cursor: pointer; }  
+    .hidden { display: none; }  
+    input, select { width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc; }  
+    a { display: block; color: #1a73e8; text-decoration: none; margin: 5px 0; font-weight: bold; }  
+  </style>  
+</head>  
+<body>  
+
+<header>AdBikash</header>  
+
+<div class="container" id="welcomeScreen">  
+  <div class="card" style="text-align: center;">  
+    <img src="welcome.jpg" alt="Welcome" style="width: 200px; border-radius: 10px; margin-bottom: 15px;" />  
+    <h2>🎉 স্বাগতম AdBikash প্ল্যাটফর্মে!</h2>  
+    <p>এখানে অ্যাড দেখে ইনকাম করুন, বন্ধুদের রেফার করুন, আর বট দিয়ে উইথড্র নিন!</p>  
+    <a href="https://t.me/ADANDINCAMMANYOfficialgroup" target="_blank">📢 চ্যানেল</a>  
+    <a href="https://t.me/ADANDINCAMMANYOfficialgroup" target="_blank">👥 গ্রুপ</a>  
+    <button class="btn" onclick="goToLogin()">▶️ START</button>  
+  </div>  
+</div>  
+
+<div class="container hidden" id="login">  
+  <div class="card">  
+    <h3>Enter your username</h3>  
+    <input type="text" id="usernameInput" placeholder="e.g. user123" />  
+    <button class="btn" onclick="startApp()">Continue</button>  
+  </div>  
+</div>  
+
+<div class="container hidden" id="home">  
+  <div class="card">  
+    <h3 id="userDisplay">Username</h3>  
+    <p><strong>Balance:</strong> <span id="balance">0</span> Coins</p>  
+  </div>  
+  <div class="card">  
+    <h4>Earnings</h4>  
+    <p>Today's Earnings: BDT <span id="todayEarning">0.00</span><br> Lifetime: BDT <span id="lifetimeEarning">0.00</span></p>  
+  </div>  
+</div>  
+
+<div class="container hidden" id="earn">  
+  <div class="card">  
+    <h3>🎬 Watch Ad & Earn</h3>  
+    <button class="btn" id="watchAdBtn" onclick="showAd()">▶️ Watch Ad</button>  
+    <div id="adContainer" style="margin-top:15px; display:none;"></div>  
+  </div>  
+</div>  
+
+<nav class="hidden" id="navBar">  
+  <button onclick="navigate('home')">🏠 Home</button>  
+  <button onclick="navigate('earn')">💼 Earn</button>  
+</nav>  
+
+<script>
+let userData = { coins: 0, username: "" };
+function goToLogin() {
+  document.getElementById("welcomeScreen").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+}
+function startApp() {
+  const username = document.getElementById("usernameInput").value.trim();
+  if (!username) return alert("Enter a valid username");
+  userData.username = username;
+  const saved = localStorage.getItem("adbikash_" + username);
+  if (saved) userData = JSON.parse(saved);
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("navBar").classList.remove("hidden");
+  updateUI();
+}
+function navigate(page) {
+  document.querySelectorAll(".container").forEach(d => d.classList.add("hidden"));
+  document.getElementById(page).classList.remove("hidden");
+}
+function updateUI() {
+  document.getElementById("userDisplay").innerText = userData.username;
+  document.getElementById("balance").innerText = userData.coins;
+  document.getElementById("todayEarning").innerText = (userData.coins * 0.01).toFixed(2);
+  document.getElementById("lifetimeEarning").innerText = (userData.coins * 0.01).toFixed(2);
+}
+function showAd() {
+  const btn = document.getElementById("watchAdBtn");
+  const adDiv = document.getElementById("adContainer");
+  btn.disabled = true;
+  btn.innerText = "⏳ Loading Ad...";
+  adDiv.style.display = "block";
+  adDiv.innerHTML = '<div id="8c23583c0e6a684f2b6526626be679ade5f5489b"></div>';
+  const adScript = document.createElement("script");
+  adScript.async = true;
+  adScript.src = "https://partner.adextra.io/jt/8c23583c0e6a684f2b6526626be679ade5f5489b.js";
+  adDiv.appendChild(adScript);
+  // Reward after ad load delay
+  setTimeout(() => {
+    userData.coins += 10;
+    localStorage.setItem("adbikash_" + userData.username, JSON.stringify(userData));
+    updateUI();
+    btn.disabled = false;
+    btn.innerText = "▶️ Watch Again";
+  }, 10000);
+}
+</script>
+
+</body>
+</html>
